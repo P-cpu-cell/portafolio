@@ -8,7 +8,8 @@ import Inicio from "./pages/Inicio";
 import Proyectos from "./pages/Proyectos";
 import SobreMi from "./pages/SobreMi";
 import Contacto from "./pages/Contacto";
-import Ejercicio1 from "./pages/Ejercicio1";    
+import Ejercicio1 from "./pages/Ejercicio1"; 
+import prueba from "./pages/prueba";  
    
 
 
@@ -27,7 +28,7 @@ function App() {
           <Route path="/SobreMi" element={<SobreMi />} />
           <Route path="/Contacto" element={<Contacto />} />
           <Route path="/Ejercicio1" element={<Ejercicio1 />} />
-          
+          <Route path="/prueba" element={<prueba />} />
           
           
         </Routes>
