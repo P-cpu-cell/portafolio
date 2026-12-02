@@ -11,7 +11,7 @@ import Contacto from "./pages/Contacto";
 
 import EXAMEN from "./pages/EXAMEN"; 
 
-import Casa from "./pages/casa";  
+ 
 
 
 function App() {
@@ -31,7 +31,7 @@ function App() {
           
           <Route path="/EXAMEN" element={<EXAMEN />} />
          
-          <Route path="/Casa" element={<Casa/>}/>
+          
           
         </Routes>
       </BrowserRouter>
