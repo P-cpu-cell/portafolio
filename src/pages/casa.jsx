@@ -1,6 +1,6 @@
 
 import React from 'react';
-import './Contacto.css';
+import './casa.css';
 import emailjs from '@emailjs/browser';
 function casa() {
 
