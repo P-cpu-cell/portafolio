@@ -9,10 +9,15 @@ import Proyectos from "./pages/Proyectos";
 import SobreMi from "./pages/SobreMi";
 import Contacto from "./pages/Contacto";
 
+import EXAMEN from "./pages/EXAMEN"; 
+
+import Casa from "./pages/casa";  
+
+
 function App() {
-  return (
+  return (  
     <main className="portafolio">
-      <BrowserRouter>
+   <BrowserRouter basename="/portafolio">
         {/* Navegación global */}
         <Menu />
 
@@ -23,6 +28,11 @@ function App() {
           <Route path="/Proyectos" element={<Proyectos />} />
           <Route path="/SobreMi" element={<SobreMi />} />
           <Route path="/Contacto" element={<Contacto />} />
+          
+          <Route path="/EXAMEN" element={<EXAMEN />} />
+         
+          <Route path="/Casa" element={<Casa/>}/>
+          
         </Routes>
       </BrowserRouter>
     </main>
