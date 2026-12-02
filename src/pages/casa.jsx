@@ -1,14 +1,26 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import './casa.css';
 import emailjs from '@emailjs/browser';
-function casa() {
+
+function Casa() {
+
+  // Estado para guardar los datos del formulario
+  const [formData, setFormData] = useState({
+    nombre: '',
+    email: '',
+    motivo: 'consulta',
+    mensaje: '',
+    terminos: false
+  });
 
   // Dirección de Google Maps
   const mapUrl = "https://www.google.com/maps/search/?api=1&query=Comunidad+Vitiche+Tartagal+Salta";
-// Manejador de cambios en los inputs
+
+  // Manejador de cambios en los campos
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
+
     setFormData({
       ...formData,
       [name]: type === 'checkbox' ? checked : value
@@ -19,25 +31,36 @@ function casa() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // Integración de tus credenciales reales de EmailJS
-    emailjs.sendForm('service_1tx0ni3', 'template_r8zjo9q', e.target, 'M_ONwDWQoktySeDT7')
-      .then((result) => {
-        console.log('Datos enviados:', formData);
-        alert('¡Formulario enviado con éxito!');
+    emailjs.sendForm(
+      'service_1tx0ni3',
+      'template_r8zjo9q',
+      e.target,
+      'M_ONwDWQoktySeDT7'
+    )
+    .then((result) => {
 
-        // Limpia los campos del formulario tras el envío exitoso
-        setFormData({
-          nombre: '',
-          email: '',
-          motivo: 'consulta',
-          mensaje: '',
-          terminos: false
-        });
-      }, (error) => {
-        console.error('Error al enviar el formulario:', error);
-        alert('Error al enviar el formulario. Por favor, inténtalo de nuevo.');
+      console.log('Datos enviados:', result);
+
+      alert('¡Formulario enviado con éxito!');
+
+      // Limpiar formulario
+      setFormData({
+        nombre: '',
+        email: '',
+        motivo: 'consulta',
+        mensaje: '',
+        terminos: false
       });
+
+    })
+    .catch((error) => {
+
+      console.error('Error al enviar:', error);
+
+      alert('Error al enviar el formulario.');
+    });
   };
+
   return (
     <div className="contacto-container">
 
@@ -64,6 +87,7 @@ function casa() {
 
         <p>
           <strong>LinkedIn:</strong>
+
           <a
             href="https://linkedin.com/in/maria-daniela-perez-841a58382"
             target="_blank"
@@ -88,11 +112,22 @@ function casa() {
       >
         Ver mi ubicación en Google Maps
       </a>
-{/* Sección del formulario */}
+
+      {/* Formulario de contacto */}
       <h2>Envíame un mensaje</h2>
-      <form onSubmit={handleSubmit} className="contacto-form">
+
+      <form
+        onSubmit={handleSubmit}
+        className="contacto-form"
+      >
+
+        {/* Nombre */}
         <div className="form-group">
-          <label htmlFor="nombre">Nombre completo:</label>
+
+          <label htmlFor="nombre">
+            Nombre completo:
+          </label>
+
           <input
             type="text"
             id="nombre"
@@ -102,10 +137,16 @@ function casa() {
             placeholder="Ej: María Pérez"
             required
           />
+
         </div>
 
+        {/* Correo */}
         <div className="form-group">
-          <label htmlFor="email">Correo electrónico:</label>
+
+          <label htmlFor="email">
+            Correo electrónico:
+          </label>
+
           <input
             type="email"
             id="email"
@@ -115,24 +156,46 @@ function casa() {
             placeholder="ejemplo@correo.com"
             required
           />
+
         </div>
 
+        {/* Motivo */}
         <div className="form-group">
-          <label htmlFor="motivo">Motivo:</label>
+
+          <label htmlFor="motivo">
+            Motivo:
+          </label>
+
           <select
             id="motivo"
             name="motivo"
             value={formData.motivo}
             onChange={handleChange}
           >
-            <option value="consulta">Consulta general</option>
-            <option value="presupuesto">Presupuesto</option>
-            <option value="soporte">Soporte</option>
+
+            <option value="consulta">
+              Consulta general
+            </option>
+
+            <option value="presupuesto">
+              Presupuesto
+            </option>
+
+            <option value="soporte">
+              Soporte
+            </option>
+
           </select>
+
         </div>
 
+        {/* Mensaje */}
         <div className="form-group">
-          <label htmlFor="mensaje">Mensaje:</label>
+
+          <label htmlFor="mensaje">
+            Mensaje:
+          </label>
+
           <textarea
             id="mensaje"
             name="mensaje"
@@ -142,10 +205,14 @@ function casa() {
             placeholder="Escribe tu mensaje aquí..."
             required
           />
+
         </div>
 
+        {/* Términos y condiciones */}
         <div className="form-group checkbox-group">
+
           <label>
+
             <input
               type="checkbox"
               name="terminos"
@@ -153,14 +220,25 @@ function casa() {
               onChange={handleChange}
               required
             />
+
             Acepto los términos y condiciones
+
           </label>
+
         </div>
 
-        <button type="submit" className="btn">Enviar Formulario</button>
+        {/* Botón de envío */}
+        <button
+          type="submit"
+          className="btn"
+        >
+          Enviar formulario
+        </button>
+
       </form>
+
     </div>
   );
 }
 
-export default casa;
+export default Casa;
