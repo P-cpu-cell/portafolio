@@ -11,7 +11,7 @@ function Menu() {
         <Link to="/Contacto">Contacto</Link>
          <Link to="/EXAMEN2">EXAMEN2</Link>
         <Link to="/EXAMEN">EXAMEN</Link>
-        
+        <Link to="/ECOS">ECOS</Link>
 
       </nav>
     </main>
