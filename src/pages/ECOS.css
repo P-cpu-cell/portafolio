@@ -1,5 +1,5 @@
 
-.contacto-container {
+.ecos-container {
   max-width: 800px;
   margin: 30px auto;
   padding: 30px;
@@ -8,23 +8,23 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-.contacto-container h1 {
+.ecos-container h1 {
   text-align: center;
   color: #007bff;
   margin-bottom: 25px;
 }
 
-.contacto-container h2 {
+.ecos-container h2 {
   color: #333;
   margin-bottom: 15px;
 }
 
-.contacto-info {
+.ecos-container .contacto-info {
   line-height: 2;
   color: #333;
 }
 
-.contacto-info a {
+.ecos-container .contacto-info a {
   color: #007bff;
   margin-left: 8px;
 }

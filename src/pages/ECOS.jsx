@@ -8,9 +8,9 @@ function ECOS() {
   const mapUrl = "https://www.google.com/maps/search/?api=1&query=Comunidad+Vitiche+Tartagal+Salta";
 
   return (
-    <div className="contacto-container">
+    <div className="ecos-container">
 
-      <h1>Contacto</h1>
+      <h1>ECOS</h1>
 
       {/* Mis datos personales */}
       <div className="contacto-info">
