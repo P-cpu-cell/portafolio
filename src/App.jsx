@@ -10,7 +10,7 @@ import SobreMi from "./pages/SobreMi";
 import Contacto from "./pages/Contacto";
 
 import EXAMEN from "./pages/EXAMEN"; 
-import
+import EXAMEN2 from "./pages/EXAMEN2";
  
 
 
