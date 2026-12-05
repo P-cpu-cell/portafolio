@@ -9,9 +9,8 @@ function Menu() {
         <Link to="/SobreMi">SobreMi</Link>
         <Link to="/Proyectos">Proyectos</Link>
         <Link to="/Contacto">Contacto</Link>
-         <Link to="/EXAMEN2">EXAMEN2</Link>
         <Link to="/EXAMEN">EXAMEN</Link>
-        <Link to="/ECOS">ECOS</Link>
+        <Link to="/Caso2">Caso2</Link>
 
       </nav>
     </main>
