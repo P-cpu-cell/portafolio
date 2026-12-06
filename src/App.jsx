@@ -11,7 +11,7 @@ import Contacto from "./pages/Contacto";
 
 import EXAMEN from "./pages/EXAMEN"; 
 import Caso2 from "./pages/Caso2";
-
+import Producto from "./pages/Producto";
 
 function App() {
   return (  
@@ -27,9 +27,9 @@ function App() {
           <Route path="/Proyectos" element={<Proyectos />} />
           <Route path="/SobreMi" element={<SobreMi />} />
           <Route path="/Contacto" element={<Contacto />} />
-          
           <Route path="/Caso2" element={<Caso2 />} />
-          
+          <Route path="Producto" element={<Producto/>}/>
+          <Route path="Examen" element={<EXAMEN/>}/>
           
         </Routes>
       </BrowserRouter>
