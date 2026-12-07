@@ -23,8 +23,13 @@ function Producto() {
     nombre: "Parlante",
     precio: 15000,
     categoria: "Informática"
+  },
+ {
+    id: 4,
+    nombre: "Mouse",
+    precio: 15000,
+    categoria: "Informática"
   }
-
 ];
 
   return (
