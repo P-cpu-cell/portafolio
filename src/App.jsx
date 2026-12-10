@@ -9,9 +9,7 @@ import Proyectos from "./pages/Proyectos";
 import SobreMi from "./pages/SobreMi";
 import Contacto from "./pages/Contacto";
 
-import EXAMEN from "./pages/EXAMEN"; 
-import Caso2 from "./pages/Caso2";
-import Producto from "./pages/Producto";
+
 
 function App() {
   return (  
