@@ -10,6 +10,7 @@ function Menu() {
         <Link to="/Proyectos">Proyectos</Link>
         <Link to="/Contacto">Contacto</Link>
         <Link to="/Examen">Examen</Link>
+        <Link to="/Estacion">Estacion</Link>
       </nav>
     </main>
   );
