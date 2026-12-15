@@ -26,8 +26,7 @@ function App() {
           <Route path="/Proyectos" element={<Proyectos />} />
           <Route path="/SobreMi" element={<SobreMi />} />
           <Route path="/Contacto" element={<Contacto />} />
-          <Route path="/Examen" element={<Examen />} />
-          <Route path="/Estacion" element={<Estacion />} />
+          
         </Routes>
       </BrowserRouter>
     </main>
