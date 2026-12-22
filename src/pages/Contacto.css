@@ -1,15 +1,30 @@
 
+.contacto-container {
+    padding: 30px;
+    text-align: center;
+}
+
+.contacto-info {
+    margin: 20px;
+}
+
 .mapa-contenedor {
-    width: 100%;
     max-width: 900px;
     margin: 20px auto;
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .mapa-contenedor iframe {
-    display: block;
     width: 100%;
-    border: none;
+    display: block;
+}
+
+.btn-mapa {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: #28a745;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
 }
