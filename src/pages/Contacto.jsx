@@ -1,8 +1,10 @@
+
 import React, { useState } from 'react';
 import './Contacto.css';
 import emailjs from '@emailjs/browser';
 
 function Contacto() {
+
   // Estado para gestionar los datos del formulario
   const [formData, setFormData] = useState({
     nombre: '',
@@ -12,11 +14,13 @@ function Contacto() {
     terminos: false
   });
 
-  const mapUrl = "https://www.google.com/maps/search/?api=1&query=Comunidad+Vitiche+Tartagal+Salta";
+  // Ubicación de Plaza 9 de Julio - Salta Capital
+  const mapUrl = "https://www.google.com/maps/search/?api=1&query=Plaza+9+de+Julio+Salta+Argentina";
 
-  // Manejador de cambios en los inputs
+  // Manejador de cambios
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
+
     setFormData({
       ...formData,
       [name]: type === 'checkbox' ? checked : value
@@ -27,13 +31,15 @@ function Contacto() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // Integración de tus credenciales reales de EmailJS
-    emailjs.sendForm('service_1tx0ni3', 'template_r8zjo9q', e.target, 'M_ONwDWQoktySeDT7')
-      .then((result) => {
-        console.log('Datos enviados:', formData);
+    emailjs.sendForm(
+      'service_1tx0ni3',
+      'template_r8zjo9q',
+      e.target,
+      'M_ONwDWQoktySeDT7'
+    )
+      .then(() => {
         alert('¡Formulario enviado con éxito!');
 
-        // Limpia los campos del formulario tras el envío exitoso
         setFormData({
           nombre: '',
           email: '',
@@ -41,51 +47,81 @@ function Contacto() {
           mensaje: '',
           terminos: false
         });
-      }, (error) => {
-        console.error('Error al enviar el formulario:', error);
-        alert('Error al enviar el formulario. Por favor, inténtalo de nuevo.');
+      })
+      .catch((error) => {
+        console.error('Error:', error);
+        alert('Error al enviar el formulario.');
       });
   };
 
-
   return (
-  
+
     <div className="contacto-container">
+
       <h1>Contacto</h1>
-      
-      {/* Sección de datos de contacto */}
+
+      {/* Datos de contacto */}
       <div className="contacto-info">
-        <p><strong>Dirección:</strong> Comunidad Vitiche S/N, Av. Andino, Tartagal – Salta</p>
+
+        <p><strong>Dirección:</strong> Plaza 9 de Julio, Salta Capital, Argentina</p>
+
         <p><strong>Correo:</strong> mariadanielape27@gmail.com</p>
+
         <p><strong>Teléfono:</strong> +54 38736 644649</p>
+
         <p>
-          <strong>LinkedIn:</strong>{" "}
-          <a 
-            href="https://linkedin.com/in/maria-daniela-perez-841a58382" 
-            target="_blank" 
+          <strong>LinkedIn:</strong>
+          <a
+            href="https://linkedin.com/in/maria-daniela-perez-841a58382"
+            target="_blank"
             rel="noopener noreferrer"
           >
-            linkedin.com/in/maria-daniela-perez-841a58382
+            Mi perfil de LinkedIn
           </a>
         </p>
 
-        <a 
-          href={mapUrl} 
-          target="_blank" 
-          rel="noopener noreferrer" 
+        <a
+          href={mapUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           className="btn btn-mapa"
         >
-          Buscar en Google Maps
+          Ver ubicación en Google Maps
         </a>
+
       </div>
 
       <hr className="divider" />
 
-      {/* Sección del formulario */}
+      {/* Ubicación en el mapa */}
+      <h2>Mi ubicación</h2>
+
+      <div className="mapa-contenedor">
+
+        <iframe
+          title="Ubicación Plaza 9 de Julio - Salta"
+          src="https://maps.google.com/maps?q=Plaza%209%20de%20Julio%2C%20Salta%2C%20Argentina&output=embed"
+          width="100%"
+          height="350"
+          style={{ border: 0 }}
+          allowFullScreen=""
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        >
+        </iframe>
+
+      </div>
+
+      <hr className="divider" />
+
+      {/* Formulario de contacto */}
       <h2>Envíame un mensaje</h2>
+
       <form onSubmit={handleSubmit} className="contacto-form">
+
         <div className="form-group">
           <label htmlFor="nombre">Nombre completo:</label>
+
           <input
             type="text"
             id="nombre"
@@ -99,6 +135,7 @@ function Contacto() {
 
         <div className="form-group">
           <label htmlFor="email">Correo electrónico:</label>
+
           <input
             type="email"
             id="email"
@@ -112,6 +149,7 @@ function Contacto() {
 
         <div className="form-group">
           <label htmlFor="motivo">Motivo:</label>
+
           <select
             id="motivo"
             name="motivo"
@@ -126,6 +164,7 @@ function Contacto() {
 
         <div className="form-group">
           <label htmlFor="mensaje">Mensaje:</label>
+
           <textarea
             id="mensaje"
             name="mensaje"
@@ -138,6 +177,7 @@ function Contacto() {
         </div>
 
         <div className="form-group checkbox-group">
+
           <label>
             <input
               type="checkbox"
@@ -146,16 +186,24 @@ function Contacto() {
               onChange={handleChange}
               required
             />
+
             Acepto los términos y condiciones
           </label>
+
         </div>
 
-        <button type="submit" className="btn">Enviar Formulario</button>
+        <button type="submit" className="btn">
+          Enviar formulario
+        </button>
+
       </form>
-      <button onClick={() => alert('Bienvenida a mi portfolio')}>Bienvenida</button>
+
+      <button onClick={() => alert('Bienvenida a mi portfolio')}>
+        Bienvenida
+      </button>
+
     </div>
-    
   );
-  
 }
+
 export default Contacto;
