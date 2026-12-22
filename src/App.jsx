@@ -10,7 +10,7 @@ import SobreMi from "./pages/SobreMi";
 import Contacto from "./pages/Contacto";
 import Examen from "./pages/Examen";
 import Estacion from "./pages/Estacion";
-
+import grupo2 from "./pages/Grupo2";
 
 function App() {
   return (  
@@ -26,7 +26,9 @@ function App() {
           <Route path="/Proyectos" element={<Proyectos />} />
           <Route path="/SobreMi" element={<SobreMi />} />
           <Route path="/Contacto" element={<Contacto />} />
-          
+          <route path="/Examen" element={<Examen />} />
+      
+          <route path="/Grupo2" element={<grupo2 />} />
         </Routes>
       </BrowserRouter>
     </main>
